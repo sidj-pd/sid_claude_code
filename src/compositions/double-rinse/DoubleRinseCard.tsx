@@ -133,6 +133,7 @@ export const DR_EPISODES = [
 	'Tomorrow’s Laundry',
 	'Sambar Scale',
 	'Ready in 5 (Hours)',
+	'40 Minutes on Swiggy',
 ];
 
 /**
@@ -150,6 +151,7 @@ const DR_EPISODE_FACE: Record<string, {family: string; stroke: number}> = {
 	'Tomorrow’s Laundry': {family: 'DrMarker', stroke: 2},
 	'Sambar Scale': {family: 'DrMarker', stroke: 2},
 	'Ready in 5 (Hours)': {family: 'DrMarker', stroke: 2},
+	'40 Minutes on Swiggy': {family: 'DrMarker', stroke: 2},
 };
 
 /**
