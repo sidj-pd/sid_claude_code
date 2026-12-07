@@ -69,8 +69,14 @@ nohup python3 main.py --listen 127.0.0.1 --port 8188 > /root/comfy.log 2>&1 &
 for i in $(seq 1 120); do mark "waiting comfyui $i $(tail -n1 /root/comfy.log | cut -c1-80)"; curl -s http://127.0.0.1:8188/system_stats >/dev/null && break; sleep 5; done
 mark "comfyui up"
 cp /root/status.txt $W/ComfyUI/output/status.txt 2>/dev/null
-nohup cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8188 > /root/cf.log 2>&1 &
-for i in $(seq 1 60); do U=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' /root/cf.log | head -1); [ -n "$U" ] && break; sleep 2; done
+U=""
+for try in 1 2 3 4 5 6; do
+  pkill -f "cloudflared tunnel" 2>/dev/null; sleep 2
+  nohup cloudflared tunnel --no-autoupdate --protocol http2 --url http://127.0.0.1:8188 > /root/cf.log 2>&1 &
+  for i in $(seq 1 45); do U=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' /root/cf.log | head -1); [ -n "$U" ] && break; sleep 2; done
+  [ -n "$U" ] && break
+  mark "tunnel try $try failed: $(grep -iE 'err|fail|429' /root/cf.log | tail -1 | cut -c1-90)"; sleep $((try*10))
+done
 mark "TUNNEL $U"
 echo "[$(date -u +%H:%M:%S)] SETUP DONE" >> /root/status.txt
 touch /root/.tunnel; sleep 1; setlabel "$U"
