@@ -4,6 +4,57 @@ Method: `workflows/AI_ANIMATED_REEL_METHOD.md`. This is the first episode run en
 
 ---
 
+## ⚠️ REVISION (7 Dec 2026): this supersedes sections 2–5 below
+
+### New staging: lateral, left → right
+- The **gateway fills the right third** of the frame, its huge dark doorway (twice Eshwar's height) angled toward screen left.
+- **Eshwar** stands just left of the doorway at the threshold. **Kencha** sits at the doorway's edge on Eshwar's **right**.
+- **Beera** starts at the **far screen left**. The flock grazes across the left and centre. The **black-eared sheep** stands just right of Eshwar, in front of the doorway.
+- The **parade exits screen left**, passing Eshwar. Beera looks back toward **screen right**, at Eshwar alone at the gate.
+
+### New editing grammar (from the Pixar-style reference clip Sid shared)
+- **One beat per shot,** cut to 2–4 s in the edit. Generate the 4 s minimum, then trim.
+- **The comedy lives in the closes.** Cut back and forth between Eshwar's suffering face and Beera's unbothered one.
+- **Wides only for payoffs.**
+- **Escalate** each reaction, then a **button** on a final reaction close.
+- **Hide cuts in motion:** the bats sweep across the lens.
+
+### Revised shot plan (~45 s)
+| # | Shot | Beat | Plate | Status |
+|---|---|---|---|---|
+| 1 | Over-shoulder → wide | Opening reveal: low over Eshwar's shoulder at the dark arch, pulling back to the wide with the flock and Beera | OTS → W1 (first/last) | ✅ done (Flow) |
+| 2 | Wide | The black-eared sheep trots into the dark; a hollow echo bleat | W1 | ✅ done (Flow) |
+| 3 | Eshwar face close | He gulps | E-face | — |
+| 4 | Over-shoulder | Pokes his stick into the dark; a bleat echoes back | OTS | — |
+| 5 | Beera close | Chewing, rolls his eyes: *amateur* | B-close | — |
+| 6 | Wide | Beera struts across the whole frame, past Eshwar, into the dark | W1 (after shot 2) | — |
+| 7 | Eshwar face | Jaw drops; the bell fades… silence | E-face | — |
+| 8 | Wide | Screech: bats burst out toward the lens, filling the frame (a hidden cut) | W1-state | — |
+| 9 | Eshwar face | Payoff: head towel and hair blown straight back, eyes popping, bats streaming past | E-face | — |
+| 10 | Over-shoulder | He peeks; the calm bell comes closer out of the dark | OTS | — |
+| 11 | Low-angle hero | Beera steps out of the dark into a sunbeam, rusty crown on, chewing | B-hero | — |
+| 12 | Eshwar face | Stunned | E-face | — |
+| 13 | Wide | The flock falls in line behind King Beera and marches off screen left, past Eshwar | W2 | — |
+| 14 | Crowned Beera close | Stops, looks back toward screen right: a slow smug blink | B1 | — |
+| 15 | Eshwar face | Lowers his stick, sighs. *(Optional button, pending Sid: Kencha trots off to join Beera's line.)* | E-face | — |
+| — | Outro | "Beera the King" name drop | O1 | — |
+
+### Plates
+| Plate | Status / how |
+|---|---|
+| W1 master wide (lateral) | ✅ Sid's Flow image, `ep5/plates/W1.png` |
+| OTS (low, over Eshwar's shoulder at the arch) | ✅ Sid's Flow frame, `ep5/plates/OTS.jpg`. It has a small white speck in the doorway; clean it before use |
+| E-face (Eshwar, chest-up, three-quarter toward the doorway) | Push-in from W1, grab the last frame, clean up with the Eshwar sheet |
+| B-close (Beera, uncrowned, at the far left, chewing) | Push-in from W1, grab, clean up with the Beera sheet |
+| B-hero (low angle, crowned Beera stepping out of the doorway into a sunbeam) | H3-Image fresh, with W1 + Beera sheet as references |
+| W2 (crowned Beera leads the line toward screen left; Eshwar and Kencha stay at the gate) | H3-Image fresh, on base W1 minus Beera and the black-eared sheep |
+| B1 (crowned Beera close, looking back toward screen right) | Push-in from W2, grab, clean up |
+| O1 outro | H3-Image fresh |
+
+Motion prompts are written one clip at a time during the session, using the method's rules and the screen directions above.
+
+---
+
 ## 1. Locked beats
 1. A sheep (the one with the black ear) wanders into the dark fort gateway. Eshwar and Kencha freeze at the threshold, and Eshwar pokes his stick into the dark.
 2. Beera struts past them and walks in without hesitating. There's a screech, and bats burst out over Eshwar, who ducks while Kencha flattens. From inside, Beera's bell keeps jingling calmly.
