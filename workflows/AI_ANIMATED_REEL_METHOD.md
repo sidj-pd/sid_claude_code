@@ -146,14 +146,17 @@ Clip length: 6 seconds
 - **Get everything ready before the pod starts.** The prompt file is written, the character sheets and plates are in hand, the episode file is complete. The pod runs only while it's generating.
 - **Batch everything into one session:** plates, then all the motion clips, then the re-runs. No starting the pod for a single clip.
 - **Test the first clip before batching.** Run one clip, check it, then queue the rest. A broken workflow found early costs minutes, not an hour.
-- **Don't pay for idle GPU time.** If plate approval from Sid will take more than ~10 minutes, stop the pod. A stopped pod bills only for storage. If no GPU is free when restarting, create a fresh pod rather than waiting.
+- **Don't pay for long idle GPU time.** Stopping a pod releases the GPU: GPU billing ends and the models are unloaded from GPU memory. Only the volume disk (`/workspace`) is kept, billed at $0.20/GB/month while stopped (100 GB ≈ $0.03/hr). The container disk is wiped.
+  - At pod start, check where the template keeps the models. If they're on the container disk, stopping deletes them and they'd have to be downloaded again.
+  - Restarting costs a few minutes of reloading the models. Someone else may also have rented the GPU in the meantime ("zero GPU"), which means migrating the pod or making a new one.
+  - **Rule:** keep the pod running for short waits (under ~30 min; 30 min idle ≈ $0.85). Stop it only for longer breaks.
 - **Size the disk just enough** for the model files plus ~20 GB headroom. No oversized volumes.
 - **Generate at the native 768p,** with no upscaling on the pod. Upscaling, if ever needed, happens off the pod.
 - **Limit re-runs:** at most 2 per clip, then simplify the action rather than regenerating again.
 - **Clean up immediately.** When the batch is done and the clips are downloaded, **terminate the pod AND delete the volume** the same session. A forgotten volume keeps billing. Confirm with a pod list that nothing is left running.
 
 ### 5.3 Run order
-Master wide → camera-move clips → grabs → cleanup and state edits → Sid approves the plates (stop the pod if he'll be a while) → test clip → all motion clips in one batch → contact sheets → flag the bad clips → re-runs (max 2) → download → **terminate the pod and delete the volume** → list pods to confirm.
+Master wide → camera-move clips → grabs → cleanup and state edits → Sid approves the plates (stop the pod only if he'll be away for more than ~30 min) → test clip → all motion clips in one batch → contact sheets → flag the bad clips → re-runs (max 2) → download → **terminate the pod and delete the volume** → list pods to confirm.
 
 ### 5.4 Budget and reporting
 - **Benchmark:** Ep 4 cost about **$2.40** (~1.4 GPU-hours at $1.69/hr). The target is the same or less per episode.
