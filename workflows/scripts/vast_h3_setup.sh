@@ -5,26 +5,42 @@
 set -u
 LOG=/root/setup.log
 exec > >(tee -a "$LOG") 2>&1
-mark(){ echo "[$(date -u +%H:%M:%S)] $*" | tee -a /root/status.txt; }
-mark "SETUP START"
+# Vast per-instance key: from env, PID 1 env, or /etc/environment
+if [ -z "${CONTAINER_API_KEY:-}" ]; then
+  for src in /proc/1/environ /etc/environment; do
+    v=$(tr '\0' '\n' < $src 2>/dev/null | grep -E '^(export )?CONTAINER_API_KEY=' | head -1 | sed -E 's/^(export )?CONTAINER_API_KEY=//; s/"//g')
+    [ -n "$v" ] && export CONTAINER_API_KEY="$v" && break
+  done
+fi
+if [ -z "${CONTAINER_ID:-}" ]; then
+  for src in /proc/1/environ /etc/environment; do
+    v=$(tr '\0' '\n' < $src 2>/dev/null | grep -E '^(export )?CONTAINER_ID=' | head -1 | sed -E 's/^(export )?CONTAINER_ID=//; s/"//g')
+    [ -n "$v" ] && export CONTAINER_ID="$v" && break
+  done
+fi
+setlabel(){ [ -n "${CONTAINER_API_KEY:-}" ] && [ -n "${CONTAINER_ID:-}" ] && curl -s -m 20 -X PUT "https://console.vast.ai/api/v0/instances/${CONTAINER_ID}/" -H "Authorization: Bearer ${CONTAINER_API_KEY}" -H "Content-Type: application/json" -d "{\"label\":\"$1\"}" >/dev/null; }
+mark(){ echo "[$(date -u +%H:%M:%S)] $*" | tee -a /root/status.txt; setlabel "st: $*"; }
+mark "SETUP START key=${CONTAINER_API_KEY:+yes} id=${CONTAINER_ID:-none}"
 
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq && apt-get install -y -qq git wget curl ffmpeg >/dev/null 2>&1
+command -v ffmpeg >/dev/null || (apt-get update -qq && apt-get install -y -qq git wget curl ffmpeg >/dev/null 2>&1)
 mark "apt done"
 
 # Cloudflare quick tunnel binary
-wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -O /usr/local/bin/cloudflared && chmod +x /usr/local/bin/cloudflared
+[ -x /usr/local/bin/cloudflared ] || wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -O /usr/local/bin/cloudflared && chmod +x /usr/local/bin/cloudflared
 mark "cloudflared installed"
 
 W=/workspace; mkdir -p $W; cd $W
 [ -d ComfyUI ] || git clone -q --depth 1 https://github.com/comfyanonymous/ComfyUI.git
 mark "comfyui cloned: $(cd ComfyUI && git log -1 --format=%cd)"
 
+if ! [ -f /root/.pipdone ] && ! python3 -c "import torch,sys; sys.exit(0 if 'cu130' in torch.__version__ else 1)" 2>/dev/null; then
 python3 -m pip install -q -U pip
 python3 -m pip install -q -U torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
 mark "torch: $(python3 -c 'import torch;print(torch.__version__, torch.cuda.is_available())')"
 python3 -m pip install -q -r ComfyUI/requirements.txt
-python3 -m pip install -q -U "huggingface_hub[cli]" hf_transfer
+python3 -m pip install -q -U "huggingface_hub[cli]" hf_transfer && touch /root/.pipdone
+fi
 mark "pip done"
 
 export HF_HUB_ENABLE_HF_TRANSFER=1
@@ -50,8 +66,5 @@ cp /root/status.txt $W/ComfyUI/output/status.txt 2>/dev/null
 nohup cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8188 > /root/cf.log 2>&1 &
 for i in $(seq 1 60); do U=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' /root/cf.log | head -1); [ -n "$U" ] && break; sleep 2; done
 mark "TUNNEL $U"
-# publish the tunnel URL as the instance label so it can be read through the Vast API
-if [ -n "${CONTAINER_API_KEY:-}" ] && [ -n "${CONTAINER_ID:-}" ]; then
-  curl -s -X PUT "https://console.vast.ai/api/v0/instances/${CONTAINER_ID}/" -H "Authorization: Bearer ${CONTAINER_API_KEY}" -H "Content-Type: application/json" -d "{\"label\":\"$U\"}" >/dev/null && mark "label set"
-fi
-mark "SETUP DONE"
+echo "[$(date -u +%H:%M:%S)] SETUP DONE" >> /root/status.txt
+setlabel "$U"
