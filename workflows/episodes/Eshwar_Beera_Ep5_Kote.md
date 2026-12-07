@@ -369,12 +369,18 @@ Fallback: if the lettering comes out wrong, render the clip without text and add
 ## 6. Run log
 | Item | Value |
 |---|---|
-| Pod id | — |
-| GPU / price | — |
-| Start / end | — |
-| GPU hours / cost | — |
-| Re-runs | — |
-| Sid hands-on time | — |
+| Provider | Vast.ai (Runpod Community sold out all day) |
+| Machine | 1x RTX PRO 6000 Server Edition, Utah US, verified host, $1.66/hr all-in |
+| Setup | ~25 min lost to setup bugs (status reporting, missing C compiler, tunnel retry), all fixed in `workflows/scripts/vast_h3_setup.sh` |
+| Generation | 9 plates/edits (~10-40 s each), 18 video clips (~60-125 s each, H3 768p, turbo LoRA 6 steps) |
+| Re-runs | s03, s07 (Eshwar turned away from camera; model keeps turning him to profile toward the doorway) |
+| Total cost | ~$2.72 of Vast credit (machine + storage + ~83 GB download), destroyed with its disk afterwards |
+| Cut | 56 s main cut + 61 s alt with the Kencha button |
+
+**Lessons:**
+- On Vast, ComfyUI on a plain PyTorch image needs `build-essential` for H3's triton kernels.
+- Report status through the instance label: Vast logs live on S3, which is blocked from Claude's workspace.
+- Front close-ups drift to profile when the prompt says "stares into the doorway"; ask for the face toward camera, or accept profile.
 
 ## 7. Posting
 Instagram trial reel (plain 16:9) + YouTube Short. Captions are SEO-optimised and keyword-rich; the AI-generated label goes on; the credit line "Powered by MiniMax H3" goes in the caption and description.
