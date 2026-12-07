@@ -43,28 +43,33 @@ python3 -m pip install -q -U "huggingface_hub[cli]" hf_transfer && touch /root/.
 fi
 mark "pip done"
 
-export HF_HUB_ENABLE_HF_TRANSFER=1
+export HF_HUB_ENABLE_HF_TRANSFER=0
 M=$W/ComfyUI/models
-dl(){ # repo file subdir
-  hf download "$1" "$2" --local-dir "$W/hf/$1" >/dev/null 2>&1 && mkdir -p "$M/$3" && ln -sf "$W/hf/$1/$2" "$M/$3/$(basename $2)" && mark "got $(basename $2)" || mark "FAILED $2"
+dl(){ # repo file subdir  (skip if already on disk)
+  f="$W/hf/$1/$2"
+  if [ -s "$f" ] && [ $(stat -c %s "$f") -gt 1000000 ]; then mark "have $(basename $2) $(du -h "$f"|cut -f1)";
+  else timeout 1800 hf download "$1" "$2" --local-dir "$W/hf/$1" >>/root/dl.log 2>&1 && mark "got $(basename $2)" || mark "FAILED $(basename $2) rc=$?"; fi
+  mkdir -p "$M/$3" && ln -sf "$f" "$M/$3/$(basename $2)"
 }
-dl Comfy-Org/MiniMax-H3 diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors diffusion_models &
-dl Comfy-Org/MiniMax-H3 text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors text_encoders &
-dl Comfy-Org/MiniMax-H3 vae/minimax_h3_video_vae_int8_convrot.safetensors vae &
-dl Comfy-Org/MiniMax-H3 vae/minimax_h3_audio_vae_fp32.safetensors vae &
-dl Comfy-Org/MiniMax-H3-Image diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors diffusion_models &
-dl Comfy-Org/MiniMax-H3-Image vae/minimax_h3_image_vae_fp16.safetensors vae &
-dl lightx2v/Minimax-h3-Turbo minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors loras &
-wait
+# reporter: every 20 s publish the last log line + model sizes as the instance label (debug channel)
+( while true; do L=$(tail -n1 /root/setup.log | tr -d '"\\' | cut -c1-120); S=$(du -sh $W/hf 2>/dev/null | cut -f1); P=$(pgrep -fa "hf download|main.py|cloudflared" | wc -l); setlabel "st: $L | hf=$S procs=$P"; [ -f /root/.tunnel ] && break; sleep 20; done ) &
+for x in "Comfy-Org/MiniMax-H3 diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors diffusion_models" \
+         "Comfy-Org/MiniMax-H3 text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors text_encoders" \
+         "Comfy-Org/MiniMax-H3 vae/minimax_h3_video_vae_int8_convrot.safetensors vae" \
+         "Comfy-Org/MiniMax-H3 vae/minimax_h3_audio_vae_fp32.safetensors vae" \
+         "Comfy-Org/MiniMax-H3-Image diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors diffusion_models" \
+         "Comfy-Org/MiniMax-H3-Image vae/minimax_h3_image_vae_fp16.safetensors vae" \
+         "lightx2v/Minimax-h3-Turbo minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors loras"; do dl $x & PIDS="${PIDS:-} $!"; done
+wait $PIDS
 mark "downloads finished"
 
 cd $W/ComfyUI
 nohup python3 main.py --listen 127.0.0.1 --port 8188 > /root/comfy.log 2>&1 &
-for i in $(seq 1 120); do curl -s http://127.0.0.1:8188/system_stats >/dev/null && break; sleep 5; done
+for i in $(seq 1 120); do mark "waiting comfyui $i $(tail -n1 /root/comfy.log | cut -c1-80)"; curl -s http://127.0.0.1:8188/system_stats >/dev/null && break; sleep 5; done
 mark "comfyui up"
 cp /root/status.txt $W/ComfyUI/output/status.txt 2>/dev/null
 nohup cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8188 > /root/cf.log 2>&1 &
 for i in $(seq 1 60); do U=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' /root/cf.log | head -1); [ -n "$U" ] && break; sleep 2; done
 mark "TUNNEL $U"
 echo "[$(date -u +%H:%M:%S)] SETUP DONE" >> /root/status.txt
-setlabel "$U"
+touch /root/.tunnel; sleep 1; setlabel "$U"
