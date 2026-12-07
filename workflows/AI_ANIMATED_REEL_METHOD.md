@@ -124,15 +124,41 @@ Clip length: 6 seconds
 
 ## 5. Phase 5: Runpod batch (Claude runs it)
 
-- **Cloud:** Community only, never Secure.
-- **GPU:** RTX PRO 6000 Blackwell Workstation Edition (96 GB). It was about $1.69/hr in Dec 2026. **Quote the live hourly price to Sid and wait for his yes before creating the pod.**
-- **Template:** `dunz9ocpnc` (ComfyUI, MiniMax H3), `minCudaVersion` 13.0.
-- **One pod runs both models.** The H3 video model and H3-Image share the Qwen3-VL text encoder, and ComfyUI swaps the diffusion models between workflows. Never start two pods.
-  - The video model comes with the template (`minimax_h3_fl2va_pruned_int8_convrot`, ~21 GB; `ref2va` for multi-reference).
-  - Add H3-Image from `Comfy-Org/MiniMax-H3-Image`: `diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors` (~21 GB), plus its VAE from the same repo.
-- **Settings:** open-weights video is 768p (native 16:9 is 1344×768, 24 fps, up to ~15 s). H3-Image runs at 6 steps, guidance 1.
-- **Order:** master wide → camera-move clips → grabs → cleanup and state edits → Sid approves the plates → all motion clips in one batch → contact sheets → flag the bad clips → re-runs (max 2) → **terminate the pod AND delete the volume**.
-- **Cost:** Ep 4 cost about $2.40. Report the actual cost and Sid's hands-on time after every episode.
+### 5.1 The setup (use exactly this)
+| Setting | Value |
+|---|---|
+| Cloud | **Community only**, never Secure |
+| GPU | **1× RTX PRO 6000 Blackwell Workstation Edition, 96 GB** (about $1.69/hr in Dec 2026) |
+| Template | `dunz9ocpnc` (ComfyUI, MiniMax H3) |
+| CUDA | `minCudaVersion` 13.0 |
+| Pods | **One.** Never two pods, never multi-GPU |
+
+**One pod runs both models.** The H3 video model and H3-Image share the Qwen3-VL text encoder, and ComfyUI swaps the diffusion models between workflows. 96 GB holds everything we use:
+- **Video:** `minimax_h3_fl2va_pruned_int8_convrot`, ~21 GB, comes with the template. Use `ref2va` for multi-reference shots.
+- **Image:** add from `Comfy-Org/MiniMax-H3-Image`: `diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors` (~21 GB), plus its VAE from the same repo.
+- **Shared:** the text encoder and the video and audio VAEs.
+
+**Model settings:** open-weights video is 768p (native 16:9 is 1344×768, 24 fps, up to ~15 s). H3-Image runs at 6 steps, guidance 1. Use the int8 ConvRot builds; never bf16 (40–66 GB per model, which forces a bigger GPU for no visible gain at our size).
+
+### 5.2 Economics: keep spend at the minimum
+- **96 GB is the ceiling.** Never pick a GPU with more memory than this (H100, H200, B200 or multi-GPU). Our approach doesn't need it, and they cost several times more an hour.
+- **Quote the live hourly price to Sid and wait for his yes** before creating anything billable. If the RTX PRO 6000 isn't available on Community, report that and suggest waiting or another ≤96 GB card with its price. Don't switch on your own.
+- **Get everything ready before the pod starts.** The prompt file is written, the character sheets and plates are in hand, the episode file is complete. The pod runs only while it's generating.
+- **Batch everything into one session:** plates, then all the motion clips, then the re-runs. No starting the pod for a single clip.
+- **Test the first clip before batching.** Run one clip, check it, then queue the rest. A broken workflow found early costs minutes, not an hour.
+- **Don't pay for idle GPU time.** If plate approval from Sid will take more than ~10 minutes, stop the pod. A stopped pod bills only for storage. If no GPU is free when restarting, create a fresh pod rather than waiting.
+- **Size the disk just enough** for the model files plus ~20 GB headroom. No oversized volumes.
+- **Generate at the native 768p,** with no upscaling on the pod. Upscaling, if ever needed, happens off the pod.
+- **Limit re-runs:** at most 2 per clip, then simplify the action rather than regenerating again.
+- **Clean up immediately.** When the batch is done and the clips are downloaded, **terminate the pod AND delete the volume** the same session. A forgotten volume keeps billing. Confirm with a pod list that nothing is left running.
+
+### 5.3 Run order
+Master wide → camera-move clips → grabs → cleanup and state edits → Sid approves the plates (stop the pod if he'll be a while) → test clip → all motion clips in one batch → contact sheets → flag the bad clips → re-runs (max 2) → download → **terminate the pod and delete the volume** → list pods to confirm.
+
+### 5.4 Budget and reporting
+- **Benchmark:** Ep 4 cost about **$2.40** (~1.4 GPU-hours at $1.69/hr). The target is the same or less per episode.
+- **Report after every episode:** GPU hours, total cost, number of clips and re-runs, cost per finished second, and Sid's hands-on time (target under ~1.5 h). Add it to the episode file's run log.
+- If an episode is heading over ~$4, pause and tell Sid before continuing.
 
 ---
 
