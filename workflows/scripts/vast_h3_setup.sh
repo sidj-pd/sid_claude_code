@@ -23,7 +23,8 @@ mark(){ echo "[$(date -u +%H:%M:%S)] $*" | tee -a /root/status.txt; setlabel "st
 mark "SETUP START key=${CONTAINER_API_KEY:+yes} id=${CONTAINER_ID:-none}"
 
 export DEBIAN_FRONTEND=noninteractive
-command -v ffmpeg >/dev/null || (apt-get update -qq && apt-get install -y -qq git wget curl ffmpeg >/dev/null 2>&1)
+(command -v ffmpeg >/dev/null && command -v gcc >/dev/null) || (apt-get update -qq && apt-get install -y -qq git wget curl ffmpeg build-essential >/dev/null 2>&1)
+export CC=gcc CXX=g++
 mark "apt done"
 
 # Cloudflare quick tunnel binary
