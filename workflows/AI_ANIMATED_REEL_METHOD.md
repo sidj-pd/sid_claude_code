@@ -63,6 +63,12 @@ The continuity method: **every plate comes from the same master wide**, by movin
   `ffmpeg -sseof -0.2 -i move.mp4 -update 1 -frames:v 1 -q:v 1 grab.png`
 - The grab is ~1344×768 and may be soft or motion-blurred, so go on to step 3.3.
 
+### 3.2a Spatial continuity at every cut (check before generating any close)
+- **A close must match the character's position and body direction at the end of the shot before it.** Write both down per cut: where he stands relative to the doorway (beside it / in front of it) and which way his body and face point (toward camera-left, toward the door, etc.).
+- **The 180° line:** the wide sets which side the camera is on. A close from that same side is always safe.
+- **A reverse angle (camera on the far side, e.g. inside the doorway looking out) is only valid when the character is already facing that direction** in the previous shot, as with over-the-shoulder → reverse. Never cut from a wide where he stands beside the doorway facing left to a reverse where he stands square in front of it facing in. (Ep 5: the reverse close after the step-in wide broke this.)
+- If the close needs him in a new spot or new facing, the previous shot must show him moving into it.
+
 ### 3.3 Clean up and change state (H3-Image edit)
 - Feed the grab plus the character sheets into H3-Image as an edit: "same image, same composition, sharp, clean detail; match the characters to the references." This fixes drift without moving anything.
 - **Make state changes as an edit of the master**, not a fresh generation: the crown on Beera, the line of sheep, the canvas painted. The set stays identical.
