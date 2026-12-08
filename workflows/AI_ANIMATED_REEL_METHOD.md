@@ -63,6 +63,11 @@ The continuity method: **every plate comes from the same master wide**, by movin
   `ffmpeg -sseof -0.2 -i move.mp4 -update 1 -frames:v 1 -q:v 1 grab.png`
 - The grab is ~1344×768 and may be soft or motion-blurred, so go on to step 3.3.
 
+### 3.1a Coverage: keep it simple (Ep 5 lesson)
+- **One wide plus two side angles**, one on each character's side of the same 180° line. That's all the coverage an episode needs.
+- **No elaborate setups:** no 180° reverses, orbits, crane moves or multi-shot generations. Each one cost credits and broke continuity in Ep 5.
+- **Story = setup and delivery.** One setup, one payoff, then the button. No extra beats.
+
 ### 3.2a Spatial continuity at every cut (check before generating any close)
 - **A close must match the character's position and body direction at the end of the shot before it.** Write both down per cut: where he stands relative to the doorway (beside it / in front of it) and which way his body and face point (toward camera-left, toward the door, etc.).
 - **The 180° line:** the wide sets which side the camera is on. A close from that same side is always safe.
