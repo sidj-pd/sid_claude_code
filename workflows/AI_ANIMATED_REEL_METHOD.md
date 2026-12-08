@@ -69,6 +69,11 @@ The continuity method: **every plate comes from the same master wide**, by movin
 - **A reverse angle (camera on the far side, e.g. inside the doorway looking out) is only valid when the character is already facing that direction** in the previous shot, as with over-the-shoulder → reverse. Never cut from a wide where he stands beside the doorway facing left to a reverse where he stands square in front of it facing in. (Ep 5: the reverse close after the step-in wide broke this.)
 - If the close needs him in a new spot or new facing, the previous shot must show him moving into it.
 
+### 3.2b Read the plate before writing any motion prompt
+- List what the first frame shows: where each hand is and what it holds, which way body and face point, the props, who is in frame.
+- Write only actions that are physically possible from that exact pose, and spell out the mechanics. Example: both hands on the stick → "keeping his upper hand on the stick, he lets go with his lower hand and reaches it forward". Never write "his free hand" unless the plate shows one.
+- Anything vague gets improvised by the model (Ep 5: "free hand reaches forward" on a two-hands-on-stick plate made him drop the stick and lunge with both hands).
+
 ### 3.3 Clean up and change state (H3-Image edit)
 - Feed the grab plus the character sheets into H3-Image as an edit: "same image, same composition, sharp, clean detail; match the characters to the references." This fixes drift without moving anything.
 - **Make state changes as an edit of the master**, not a fresh generation: the crown on Beera, the line of sheep, the canvas painted. The set stays identical.
