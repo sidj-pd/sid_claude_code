@@ -1,0 +1,10 @@
+{
+  "base": "../../../stories/base_ep17_tourist_wide.png",
+  "out": "out/ep17_launch.jpg",
+  "banners": [{"text": "EPISODE 17 · OUT NOW", "y": 215}],
+  "lines": [
+    {"text": "IS THE HOTEL BATHROBE", "size": 66, "color": "cream", "sw": 7, "y": 1330},
+    {"text": "COMPLIMENTARY?", "size": 108, "color": "yellow", "sw": 10, "maxw": 860, "burst": true, "y": 1450},
+    {"text": "UNCLE THINKS SO.", "size": 92, "color": "red", "stroke": "cream", "sw": 8, "y": 1580}
+  ]
+}

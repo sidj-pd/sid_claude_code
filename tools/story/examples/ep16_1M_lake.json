@@ -1,0 +1,12 @@
+{
+  "base": "../../../stories/base_ep16_croc_wide.png",
+  "out": "out/ep16_1m.jpg",
+  "shade": {"top": 120, "bottom": 185, "bottom_start": 1150},
+  "banners": [{"text": "1 MILLION VIEWS", "size": 64, "y": 225}],
+  "lines": [
+    {"text": "FOR A CROCODILE", "size": 70, "color": "cream", "sw": 7, "y": 1300},
+    {"text": "WHO LOST HIS LAKE.", "size": 100, "color": "yellow", "sw": 9, "y": 1410},
+    {"text": "BANGALORE'S LAKES STILL NEED", "size": 50, "color": "cream", "sw": 6, "y": 1528},
+    {"text": "MORE THAN VIEWS.", "size": 84, "color": "green", "sw": 8, "maxw": 820, "dx": -45, "y": 1625, "heart": "green"}
+  ]
+}

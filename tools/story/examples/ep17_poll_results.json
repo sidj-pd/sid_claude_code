@@ -1,0 +1,13 @@
+{
+  "base": "../../../stories/base_ep17_tourist_wide.png",
+  "out": "out/ep17_poll.jpg",
+  "shade": {"top": 120, "bottom": 175, "bottom_start": 1050},
+  "banners": [{"text": "EPISODE 17 · OUT NOW", "y": 215}],
+  "lines": [
+    {"text": "47% OF YOU NEED TO RETURN", "size": 54, "color": "cream", "sw": 6, "y": 1082},
+    {"text": "THE BATHROBE.", "size": 86, "color": "yellow", "sw": 8, "y": 1170},
+    {"text": "AND YOUR INNER UNCLE.", "size": 62, "color": "red", "stroke": "cream", "sw": 6, "y": 1258}
+  ],
+  "poll": {"y": 1340, "question": ["HOTEL BATHROBE:", "COMPLIMENTARY?"],
+           "options": [["Obviously", "😇", 47], ["Return it, uncle", "🙄", 53]]}
+}
